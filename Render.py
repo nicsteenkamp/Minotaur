@@ -1,5 +1,4 @@
 
-
 CHAR_SET = {
     0:(' ','0',),    #Empty
     1:(';','32'),  #Grass
@@ -23,7 +22,7 @@ def camera_shot(map:list[list[int]],objects:list[tuple[int,int,int]],topL:tuple[
                 relative_x = true_x - topL[0]
                 flat_map[relative_y][relative_x] = id
     return flat_map 
-    
+
 
 def terminal_render(map:list[list[int]],ID_TO_CHAR:dict):
     print("\x1b[2J\033[H")
@@ -37,5 +36,5 @@ def terminal_render(map:list[list[int]],ID_TO_CHAR:dict):
 if __name__ == '__main__':
     Test_Sample = [[0,2,2,2,0],[2,1,1,1,2],[2,1,1,1,2],[2,1,1,1,2],[0,2,2,2,0]]
     Objects = [(1,2,3)]
-    flat_map = camera_shot(Test_Sample,Objects,(0,0),(3,1))
+    flat_map = camera_shot(Test_Sample,Objects,(0,0),(4,4))
     terminal_render(flat_map,CHAR_SET)
