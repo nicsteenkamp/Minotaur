@@ -1,4 +1,4 @@
-import Render
+import Render,objects
 import tty, termios
 import sys
 import RB
@@ -9,6 +9,8 @@ old_settings = termios.tcgetattr(fd)
 tty.setcbreak(fd)
 
 next_instruction = ''
+
+player = objects.HumanPlayer()
 
 ##Dummy Data
 CHAR_SET = {
@@ -28,7 +30,15 @@ while True:
     #RENDERING + UPDATING (GAME LOGIC)
     if next_instruction == 'x':
         break
-    
+    if next_instruction == '+':
+        player.health += 1
+        player.hunger += 1
+    if next_instruction == '-':
+        player.health -= 1
+        player.hunger -= 1
+
+    print("\x1b[2J\033[H") ##CLEAR SCREEN
+    player.draw_health_hunger_bar()
     flat_map = Render.camera_shot(Test_Sample,Objects,(0,0),(4,4))
     Render.terminal_render(flat_map,CHAR_SET)
 

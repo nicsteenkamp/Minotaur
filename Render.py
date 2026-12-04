@@ -32,7 +32,6 @@ def terminal_render(map:list[list[int]],ID_TO_CHAR:dict):
     '''
         Draw the map segment created by camera_shot to the screen.
     '''
-    print("\x1b[2J\033[H")
     for row in map:
         for id in row:
             char_data = ID_TO_CHAR[id]
