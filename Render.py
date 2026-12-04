@@ -30,7 +30,7 @@ def camera_shot(map:list[list[int]],objects:list[tuple[int,int,int]],topL:tuple[
 
 def terminal_render(map:list[list[int]],ID_TO_CHAR:dict):
     '''
-        Draw the map segment created by camera_shot to the screen
+        Draw the map segment created by camera_shot to the screen.
     '''
     print("\x1b[2J\033[H")
     for row in map:
