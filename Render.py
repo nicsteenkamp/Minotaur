@@ -7,6 +7,10 @@ CHAR_SET = {
 }
 
 def camera_shot(map:list[list[int]],objects:list[tuple[int,int,int]],topL:tuple[int,int],bottomR:tuple[int,int]):
+    '''
+        Creates a single array that is to be printed to the screen. It combines the map (tile layers) and the objects (things like monsters and players) into a single map:
+        This only done between the indexes spesifiend byt the top left (topL) and bottom right (bottomR) coordinates 
+    '''
     flat_map = []
     for relative_y in range(bottomR[1]-topL[1]+1):
         flat_map.append([])
@@ -25,6 +29,9 @@ def camera_shot(map:list[list[int]],objects:list[tuple[int,int,int]],topL:tuple[
 
 
 def terminal_render(map:list[list[int]],ID_TO_CHAR:dict):
+    '''
+        Draw the map segment created by camera_shot to the screen
+    '''
     print("\x1b[2J\033[H")
     for row in map:
         for id in row:
